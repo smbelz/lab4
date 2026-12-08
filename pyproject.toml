@@ -1,8 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "labs"
+name = "lab4"
 version = "0.1.0"
 description = "Add your description here"
 requires-python = ">=3.12"
-dependencies = [
-    "pytest>=8.4.2",
+
+
+[tool.setuptools]
+py-modules = [
+    "benchmark",
+    "errors",
+    "fibonacci",
+    "generators",
+    "sorting",
+    "stack",
+    "tests"
 ]
