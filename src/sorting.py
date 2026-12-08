@@ -21,7 +21,7 @@ def validate_for_sorting(arr: list[int | float]) -> None:
 
 
 def bubble_sort(arr: list[int | float]) -> list[int | float]:
-    """Bubble Sort."""
+    """Bubble Sort. Изменяет исходный список."""
     validate_for_sorting(arr)
     len_arr = len(arr)
     for i in range(len_arr - 1):
@@ -32,7 +32,7 @@ def bubble_sort(arr: list[int | float]) -> list[int | float]:
 
 
 def quick_sort(arr: list[int | float]) -> list[int | float]:
-    """Quick Sort.
+    """Quick Sort. Возвращает новый отсортированный список.
     Внутри я запускаю другую функцию sort(arr), чтобы проверять список на корректность 1 раз."""
     validate_for_sorting(arr)
 
