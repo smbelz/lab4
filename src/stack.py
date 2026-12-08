@@ -1,6 +1,8 @@
 """Реализация стека."""
+
 from errors import EmptyStackError
 from typing import Any
+
 
 class Stack:
     def __init__(self) -> None:

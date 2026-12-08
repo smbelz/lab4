@@ -1,10 +1,17 @@
 """Тесты."""
+
 import unittest
 
 from errors import InvalidInputError, EmptyStackError
 from sorting import bubble_sort, quick_sort
 from stack import Stack
-from generators import random_generator, sorted_generator, reversed_generator, almost_sorted_generator, with_duplicates_generator
+from generators import (
+    random_generator,
+    sorted_generator,
+    reversed_generator,
+    almost_sorted_generator,
+    with_duplicates_generator,
+)
 from fibonacci import recursive_fibonacci, iterative_fibonacci
 
 
@@ -38,8 +45,14 @@ class TestSorting(unittest.TestCase):
 
     def test_list_with_duplicate(self) -> None:
         """Сортировка списка с дубликатами."""
-        self.assertEqual(bubble_sort([0, 4, 2, 3, 1, 2, 1, 3, 2, 2, 2]), [0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4])
-        self.assertEqual(quick_sort([0, 4, 2, 3, 1, 2, 1, 3, 2, 2, 2]), [0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4])
+        self.assertEqual(
+            bubble_sort([0, 4, 2, 3, 1, 2, 1, 3, 2, 2, 2]),
+            [0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4],
+        )
+        self.assertEqual(
+            quick_sort([0, 4, 2, 3, 1, 2, 1, 3, 2, 2, 2]),
+            [0, 1, 1, 2, 2, 2, 2, 2, 3, 3, 4],
+        )
 
     def test_str_instead_of_list(self) -> None:
         """Проверка на исключение при передаче строки вместо списка."""
@@ -101,6 +114,7 @@ class TestStack(unittest.TestCase):
         with self.assertRaises(EmptyStackError):
             stack.peek()
 
+
 class TestGenerators(unittest.TestCase):
     """Тесты для генераторов."""
 
@@ -114,15 +128,21 @@ class TestGenerators(unittest.TestCase):
 
     def test_reversed_sorted_generator(self) -> None:
         """Генератор обратно отсортированного набора."""
-        self.assertEqual(reversed_generator(10), sorted(random_generator(10), reverse=True))
+        self.assertEqual(
+            reversed_generator(10), sorted(random_generator(10), reverse=True)
+        )
 
     def test_almost_sorted_generator(self) -> None:
         """Генератор почти отсортированного набора."""
-        self.assertEqual(sorted(almost_sorted_generator(100, 2)), sorted(random_generator(100, 2)))
+        self.assertEqual(
+            sorted(almost_sorted_generator(100, 2)), sorted(random_generator(100, 2))
+        )
 
     def test_with_duplicates_generator(self) -> None:
         """Генератор с большим количеством дубликатов."""
-        self.assertEqual(with_duplicates_generator(10, 2), with_duplicates_generator(10, 2))
+        self.assertEqual(
+            with_duplicates_generator(10, 2), with_duplicates_generator(10, 2)
+        )
 
     def test_invalid_size(self) -> None:
         """Проверка на исключение при неверном размере для генератора."""
@@ -136,7 +156,7 @@ class TestFibonacci(unittest.TestCase):
     def test_fibonacci(self) -> None:
         """Сравнение результатов Fibonacci для рекурсивного и итеративного методов."""
         for n in range(10):
-            self.assertEqual(recursive_fibonacci(n),iterative_fibonacci(n))
+            self.assertEqual(recursive_fibonacci(n), iterative_fibonacci(n))
 
     def test_negative(self) -> None:
         """Проверка на исключение при отрицательном n для Fibonacci."""

@@ -1,12 +1,15 @@
 """Генераторы."""
+
 import random
 
 from errors import InvalidInputError
+
 
 def validate_size(size: int) -> None:
     """Проверка значения размера набора."""
     if not isinstance(size, int) or size < 0 or isinstance(size, bool):
         raise InvalidInputError("size должно быть целым неотрицательным числом.")
+
 
 def random_generator(size: int, seed: int = 1) -> list[int]:
     """Генератор набора случайных значений."""
@@ -14,17 +17,20 @@ def random_generator(size: int, seed: int = 1) -> list[int]:
     random.seed(seed)
     return [random.randint(-1000, 1000) for i in range(size)]
 
+
 def sorted_generator(size: int, seed: int = 1) -> list[int]:
     """Генератор набора сортированных значений."""
     validate_size(size)
     data = random_generator(size, seed)
     return sorted(data)
 
+
 def reversed_generator(size: int, seed: int = 1) -> list[int]:
     """Генератор набора обратно сортированных значений."""
     validate_size(size)
     data = random_generator(size, seed)
     return sorted(data, reverse=True)
+
 
 def almost_sorted_generator(size: int, seed: int = 1) -> list[int]:
     """Генератор набора почти сортированных значений."""

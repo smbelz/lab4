@@ -2,6 +2,7 @@
 
 from errors import InvalidInputError
 
+
 def validate_for_fibonacci(n: int) -> None:
     """Проверка на корректность числа n - номера члена."""
     if not isinstance(n, int) or n < 0 or isinstance(n, bool):
